@@ -1,0 +1,70 @@
+# Personal data (user fills these)
+data/applications.md
+data/pipeline.md
+data/scan-history.tsv
+data/parser-output/**/*.json
+!data/parser-output/.gitkeep
+!data/parser-output/**/.gitkeep
+reports/*.md
+!reports/.gitkeep
+output/*
+!output/.gitkeep
+batch/logs/*
+!batch/logs/.gitkeep
+batch/batch-state.tsv
+batch/batch-input.tsv
+batch/tracker-additions/**/*.tsv
+!batch/tracker-additions/.gitkeep
+jds/*
+!jds/.gitkeep
+
+# Writing samples (user's personal files — never committed)
+writing-samples/*
+!writing-samples/README.md
+
+# User config and customization (never auto-updated)
+.update-dismissed
+.update-lock
+
+# Secrets (never commit — use .env.example as template)
+.env
+
+# Generated
+.resolved-prompt-*
+node_modules/
+bun.lock
+
+# OS
+.DS_Store
+*.mov
+*.mp4
+
+# Claude Code local
+.claude/settings.local.json
+.claude/memory/
+career-dashboard
+package-lock.json
+
+# old copies kept out of the agent's view
+.rigidity-backup/
+
+# ── Career Finder: your personal files (never committed) ──
+cv.md
+config/profile.yml
+config/candidate-rules.yml
+config/job-search.yml
+modes/_profile.md
+portals.yml
+article-digest.md
+career-dossier.md
+master-profile.md
+dataset/*
+!dataset/config.example.json
+data/*
+!data/.gitkeep
+!data/parser-output/
+interview-prep/*
+!interview-prep/story-bank.md
+.gemini/settings.local.json
+tools/*
+!tools/doc_text.py

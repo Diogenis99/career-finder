@@ -1,0 +1,50 @@
+{
+  "name": "career-finder",
+  "version": "1.8.1",
+  "description": "Career Finder: an AI job-search pipeline (fork of career-ops) that picks evidence from your study folders per job and writes a tailored CV + cover letter",
+  "scripts": {
+    "doctor": "node doctor.mjs",
+    "verify": "node verify-pipeline.mjs",
+    "normalize": "node normalize-statuses.mjs",
+    "dedup": "node dedup-tracker.mjs",
+    "merge": "node merge-tracker.mjs",
+    "pdf": "node generate-pdf.mjs",
+    "sync-check": "node cv-sync-check.mjs",
+    "update:check": "node update-system.mjs check",
+    "update": "node update-system.mjs apply",
+    "rollback": "node update-system.mjs rollback",
+    "liveness": "node check-liveness.mjs",
+    "scan": "node scan.mjs",
+    "patterns": "node analyze-patterns.mjs"
+  },
+  "keywords": [
+    "ai",
+    "job-search",
+    "claude-code",
+    "career",
+    "career-ops",
+    "careerops",
+    "automation",
+    "career-finder",
+    "cv",
+    "cover-letter",
+    "deepseek"
+  ],
+  "author": "Santiago Fernández de Valderrama <hi@santifer.io> (https://santifer.io)",
+  "homepage": "https://santifer.io",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Diogenis99/career-finder"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "axios": "^1.17.0",
+    "dotenv": "^17.0.0",
+    "js-yaml": "^4.1.1",
+    "playwright": "^1.58.1"
+  },
+  "contributors": [
+    "Original career-ops: Santiago Fernández de Valderrama (https://santifer.io)"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "_help": "Copy this file to dataset/config.json (gitignored) and point 'roots' at your own study and project folders. Each subfolder of a root becomes one evidence card (a course or project). 'exclude' names subfolders that are NEVER read or sent anywhere (personal documents). Data files (.mat, .csv, .edf, audio, video, images) are never read. 'archive_units': true makes each .rar/.zip lying directly in that root its own card. 'unit_labels' gives a folder a clearer name. 'summaries' are hand-written markdown files (e.g. a master profile) that become cards too.",
+  "candidate": "Alex Chen (BSc Computer Science, Example University; MSc Artificial Intelligence, Example University)",
+  "name_variants": ["Chen", "A. Chen"],
+  "extra_rules": [
+    "Never mention grades or credits.",
+    "Describe the thesis evaluation framework only as something I built, never what it found wrong."
+  ],
+  "banned": [
+    { "pattern": "statistical(ly)? significan", "message": "never mention statistical significance" }
+  ],
+  "roots": [
+    {
+      "path": "C:/Users/YOU/Documents/University/MSc",
+      "label": "MSc Artificial Intelligence, Example University",
+      "exclude": ["Personal documents", "Finance"],
+      "unit_labels": {
+        "Thesis": "MSc thesis: LLM-based report generator",
+        "ML1": "MSc course: Machine Learning 1"
+      }
+    },
+    {
+      "path": "C:/Users/YOU/Documents/University/BSc",
+      "label": "BSc Computer Science, Example University",
+      "archive_units": true
+    }
+  ],
+  "summaries": [
+    {
+      "path": "master-profile.md",
+      "label": "Master profile (written summary of the thesis and internship)",
+      "skip_sections_about": "work experience roles (they come from cv.md)"
+    }
+  ]
+}

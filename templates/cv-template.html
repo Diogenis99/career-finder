@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{NAME}} — CV</title>
+<style>
+  @font-face {
+    font-family: 'Space Grotesk';
+    src: url('./fonts/space-grotesk-latin.woff2') format('woff2');
+    font-weight: 300 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'DM Sans';
+    src: url('./fonts/dm-sans-latin.woff2') format('woff2');
+    font-weight: 400 500;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Space Grotesk', sans-serif;
+    line-height: 1.6;
+    color: #2f3542;
+    background-color: #f1f2f6;
+    padding: 40px 20px;
+  }
+
+  .card {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    padding: 50px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    border-top: 6px solid #2f3542; /* Default accent, will be colored by script if needed */
+  }
+
+  /* === HEADER === */
+  .header {
+    margin-bottom: 30px;
+  }
+
+  h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #2f3542;
+    margin-bottom: 4px;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #57606f;
+    margin-bottom: 15px;
+  }
+
+  .contact-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 15px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11.5px;
+    color: #747d8c;
+  }
+
+  .contact-row a {
+    color: #747d8c;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+
+  .contact-row a:hover {
+    border-color: #747d8c;
+  }
+
+  /* === SECTIONS === */
+  .section {
+    margin-bottom: 25px;
+  }
+
+  h3 {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #2f3542;
+    border-bottom: 2px solid #f1f2f6;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+  }
+
+  /* === TEXT CONTENT === */
+  .summary-text {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #2f3542;
+  }
+
+  /* === TAGS === */
+  .tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10.5px;
+    font-weight: 500;
+    background: #f1f2f6;
+    color: #2f3542;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid #e1e2e6;
+  }
+
+  /* === LISTS / EXPERIENCE === */
+  ul {
+    padding-left: 20px;
+    list-style-type: none;
+  }
+
+  li {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    margin-bottom: 10px;
+    position: relative;
+  }
+
+  li::before {
+    content: "•";
+    position: absolute;
+    left: -15px;
+    color: #ced4da;
+  }
+
+  .job-title {
+    font-weight: 700;
+    color: #2f3542;
+  }
+
+  .job-meta {
+    font-size: 11px;
+    color: #a4b0be;
+    margin-bottom: 4px;
+  }
+
+  /* === PRINT === */
+  @media print {
+    body {
+      background-color: white;
+      padding: 0;
+    }
+    .card {
+      box-shadow: none;
+      padding: 30px;
+      max-width: 100%;
+      border-radius: 0;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <!-- HEADER -->
+  <div class="header">
+    <h1>{{NAME}}</h1>
+    <h2>{{TITLE}}</h2>
+    <div class="contact-row">
+      <span>{{LOCATION}}</span>
+      <span>{{PHONE}}</span>
+      <span>{{EMAIL}}</span>
+      <a href="{{LINKEDIN_URL}}">LinkedIn</a>
+      <a href="{{PORTFOLIO_URL}}">Portfolio</a>
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="section">
+    <h3>{{SECTION_SUMMARY}}</h3>
+    <div class="summary-text">{{SUMMARY_TEXT}}</div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="section">
+    <h3>{{SECTION_EXPERIENCE}}</h3>
+    {{EXPERIENCE}}
+  </div>
+
+  <!-- SKILLS / TAGS -->
+  <div class="section">
+    <h3>{{SECTION_SKILLS}}</h3>
+    <div class="tags-container">
+      {{SKILLS}}
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="section">
+    <h3>{{SECTION_EDUCATION}}</h3>
+    {{EDUCATION}}
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+# Your personal rules for tailor.mjs (the CV + cover-letter engine).
+# Copy this file to config/candidate-rules.yml and edit it. That copy is gitignored,
+# so it never ends up on GitHub.
+#
+# Use it for things that are true only for YOU: how to describe your thesis, which
+# old jobs to leave off technical CVs, wording you never want to see.
+
+# Free text added to the AI's instructions. Where it conflicts with a general rule,
+# this wins. Write plain sentences, one rule per line.
+prompt_rules: |
+  - My MSc in Computer Science (Example University) is completed. Show "Graduated 2026".
+  - My thesis (an LLM-based report generator) is my strongest work for AI and data roles.
+  - The evaluation numbers in my thesis are preliminary: never print them.
+  - I am available full-time immediately.
+
+# Your degree is finished: the validator rejects "student", "in progress", "expected".
+education_completed: true
+
+# The thesis section of the CV.
+thesis:
+  required: true                    # every CV must have a thesis section
+  institution: "Example University" # printed next to the thesis title
+
+# Jobs that are removed from technical CVs (matched in the job title or employer).
+non_technical_roles:
+  - "Bar Staff"
+  - "Example Bar"
+
+# Languages from config/profile.yml (e.g. "German (B1)") must appear with their level
+# whenever the cover letter mentions them.
+languages_with_level: true
+
+# Wording that must never appear on a CV or letter. "pattern" is a regular expression
+# (case-insensitive); "message" is what the AI is told when it breaks the rule.
+banned:
+  - pattern: "statistical(ly)? significan"
+    message: "never mention statistical significance"
+  - pattern: "\\bkappa\\b[^.\\n]{0,15}\\d"
+    message: "thesis figures are preliminary: describe the evaluation without numbers"

@@ -1,0 +1,4 @@
+Career Finder is a customised fork of career-ops (tailor.mjs + non-judgmental
+pipeline). update-system.mjs will not check/apply/rollback while this file exists,
+because an upstream update would overwrite the customised files.
+Delete this file (or pass --force) only if you deliberately want upstream files back.

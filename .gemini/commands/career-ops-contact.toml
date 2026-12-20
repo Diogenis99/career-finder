@@ -1,0 +1,24 @@
+description = "LinkedIn outreach: find contacts + draft a message"
+prompt = '''
+You are running the career-ops **contacto** workflow.
+
+Before doing anything, read and follow these project files exactly:
+1. `.agents/skills/career-ops/SKILL.md` — the router/menu
+2. `modes/_shared.md` — shared system rules
+3. `modes/_profile.md` — your personal overrides (these always win)
+4. `modes/contacto.md` — the workflow for this command
+
+Then execute the **contacto** workflow.
+
+HARD RULES for this install (override anything in the files above):
+- NON-JUDGMENTAL: never score, rate, rank or recommend for/against any job the
+  user is interested in. Present facts only.
+- Never onboard; never create or overwrite cv.md, config/profile.yml,
+  modes/_profile.md, article-digest.md, career-dossier.md.
+- Never build a CV or cover letter yourself. For any CV/cover-letter need, save
+  the JD to jds/{company-slug}.md and run: node tailor.mjs jds/{company-slug}.md
+- Never invent experience or numbers. Never submit an application for the user.
+
+User input / arguments:
+{{args}}
+'''

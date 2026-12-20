@@ -1,0 +1,17 @@
+description = "Tailor CV + cover letter for a job (no scoring)"
+prompt = '''
+Produce a tailored CV + cover letter for the job below.
+The DeepSeek API does the JD analysis and the tailoring; you only save the JD and
+run the script. NON-JUDGMENTAL: never score, rate or recommend for/against a job.
+Do NOT read cv.md to build a CV, do NOT write tailoring JSON, do NOT build HTML,
+do NOT edit any config or user-layer file.
+
+1. Save the job description verbatim to jds/{company-slug}.md (shell command).
+2. Run: node tailor.mjs jds/{company-slug}.md
+3. Report the output paths the script printed (output/{company-slug}/).
+If the script errors, show the error verbatim and stop. Never submit an
+application for the user; remind him to review the PDFs before sending.
+
+User input / arguments:
+{{args}}
+'''

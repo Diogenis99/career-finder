@@ -1,0 +1,66 @@
+# find-jobs.mjs settings (find-jobs.bat). Edit freely.
+#
+# Companies: every entry was checked on 2026-11-16 to publish a public job feed with
+# openings in the Netherlands. To add one, give the feed type and the company's id in that
+# feed (the part of their careers link): greenhouse | lever | ashby | recruitee |
+# smartrecruiters | workable.
+
+preferences:
+  # Jobs whose title has none of these words are skipped (non-technical roles).
+  title_must_match: [engineer, developer, scientist, research, "machine learning", " ml", " ai", "ai ", data, software, algorithm, signal, embedded, automation, robot, simulation, biomedical, medical, "computer vision", nlp, llm, genai, quant, trainee, graduate, "young talent", traineeship, programmer, analyst, consultant]
+  # Seniority: titles with these words are skipped, unless the title also says junior.
+  title_exclude: [senior, "sr.", "sr ", lead, principal, staff, head, director, manager, "vp ", chief, medior, expert, architect, intern, internship, stage, werkstudent, "working student", afstudeer, thesis, phd, postdoc, freelance, bijbaan, "part-time", parttime, "account executive", sales, recruiter, "talent acquisition"]
+  # Counts as junior: in the title, or in the ad text.
+  junior_title: [junior, "jr.", "jr ", graduate, trainee, traineeship, starter, "entry level", "entry-level", "young talent", "young professional", "associate engineer", "new grad"]
+  junior_text: ["recent graduate", "recently graduated", "entry level", "entry-level", "0-2 years", "0–2 years", "1-2 years", "1–2 years", "0 to 2 years", "starter", "young talent", "graduate programme", "graduate program", "no prior experience", "fresh graduate", "just graduated", "msc graduate", "afgestudeerd", "starter"]
+  # Ads that ask for this many years or more are skipped.
+  max_years_required: 3
+  # Words from your goals that count extra when matching (on top of your dataset).
+  focus: [AI, LLM, "machine learning", "deep learning", "generative AI", GenAI, RAG, NLP, "computer vision", "signal processing", "medical", "healthcare", "biomedical", EEG, Python, MATLAB, "C++", PyTorch, "data science", simulation, embedded, automation]
+  locations: [Netherlands, Nederland, Amsterdam, Rotterdam, Utrecht, Eindhoven, "Den Haag", "The Hague", Delft, Enschede, Hengelo, Groningen, Leiden, Nijmegen, Arnhem, Zwolle, Haarlem, Amersfoort, Breda, Tilburg, Hilversum, Almere, Maastricht, Apeldoorn, Deventer, Amstelveen, Hoofddorp, Veldhoven, Schiphol, "'s-Hertogenbosch", Wageningen]
+  max_age_days: 45
+
+companies:
+  - { feed: recruitee, id: helloprint, name: HelloPrint }
+  - { feed: recruitee, id: aidence, name: "DeepHealth (Aidence)" }
+  - { feed: recruitee, id: pacmed, name: Pacmed }
+  - { feed: recruitee, id: xomnia, name: Xomnia }
+  - { feed: recruitee, id: yellowtail, name: Yellowtail }
+  - { feed: recruitee, id: bunq, name: bunq }
+  - { feed: recruitee, id: channable, name: Channable }
+  - { feed: recruitee, id: effectory, name: Effectory }
+  - { feed: recruitee, id: vandebron, name: Vandebron }
+  - { feed: recruitee, id: momomedical, name: "Momo Medical" }
+  - { feed: greenhouse, id: nebius, name: Nebius }
+  - { feed: greenhouse, id: adyen, name: Adyen }
+  - { feed: greenhouse, id: databricks, name: Databricks }
+  - { feed: greenhouse, id: datadog, name: Datadog }
+  - { feed: greenhouse, id: elastic, name: Elastic }
+  - { feed: greenhouse, id: flowtraders, name: "Flow Traders" }
+  - { feed: greenhouse, id: imc, name: IMC }
+  - { feed: greenhouse, id: catawiki, name: Catawiki }
+  - { feed: greenhouse, id: gitlab, name: GitLab }
+  - { feed: greenhouse, id: stripe, name: Stripe }
+  - { feed: greenhouse, id: fourthline, name: Fourthline }
+  - { feed: ashby, id: deepl, name: DeepL }
+  - { feed: ashby, id: elevenlabs, name: ElevenLabs }
+  - { feed: ashby, id: n8n, name: n8n }
+  - { feed: ashby, id: polarsteps, name: Polarsteps }
+  - { feed: ashby, id: weaviate, name: Weaviate }
+  - { feed: ashby, id: deeploy, name: Deeploy }
+  - { feed: smartrecruiters, id: BoschGroup, name: Bosch }
+  - { feed: smartrecruiters, id: ServiceNow, name: ServiceNow }
+  - { feed: workable, id: enjins, name: Enjins }
+
+# Optional: Adzuna covers most Dutch job boards. Create a free key at developer.adzuna.com
+# and put ADZUNA_APP_ID=... and ADZUNA_APP_KEY=... in .env. Without a key this is skipped.
+adzuna:
+  queries: ["junior AI engineer", "junior machine learning", "graduate data scientist", "junior software engineer python", "LLM engineer", "junior data scientist", "medical AI", "signal processing engineer"]
+
+# Sites that do not allow automatic reading: find-jobs.bat can open these searches in your
+# browser (type l at the end).
+browser_searches:
+  - "https://www.linkedin.com/jobs/search?keywords=junior%20AI%20engineer&location=Netherlands&f_E=1%2C2&f_TPR=r1209600"
+  - "https://www.linkedin.com/jobs/search?keywords=machine%20learning&location=Netherlands&f_E=1%2C2&f_TPR=r1209600"
+  - "https://www.linkedin.com/jobs/search?keywords=LLM&location=Netherlands&f_E=1%2C2&f_TPR=r1209600"
+  - "https://nl.indeed.com/jobs?q=junior+AI&l=Nederland&lang=en&sort=date&fromage=14"
